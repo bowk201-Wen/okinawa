@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>沖繩四日小旅行 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--yellow:#F6D27A;--aqua:#A8D3E6;--green:#B9DAA5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Huninn','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;line-height:1.7;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;background:var(--paper);border-bottom:3px solid var(--ink);display:flex;gap:8px;padding:10px 12px;overflow-x:auto;justify-content:safe center}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:15px}
+nav a:nth-child(1){background:var(--coral)}nav a:nth-child(2){background:var(--yellow)}nav a:nth-child(3){background:var(--aqua)}nav a:nth-child(4){background:var(--green)}nav a:nth-child(5){background:var(--coral)}
+nav a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:3px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+section{margin-top:32px}
+h1,h2,h3,p{margin:0}
+h2{font-size:22px;margin-bottom:12px;display:inline-block;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:0 18px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;box-shadow:4px 5px 0 var(--ink);padding:16px;margin-bottom:16px}
+.hero{padding:0;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.hero .tx{padding:14px 18px 18px;text-align:center}
+h1{font-size:32px;letter-spacing:.06em}
+.sub{font-size:15px;margin-top:2px}
+.cd{margin:12px auto 0;display:inline-block;background:var(--coral);border:3px solid var(--ink);border-radius:999px;padding:2px 20px}
+.cd b{font-size:26px;margin:0 4px}
+.fl{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.fl .no{font-size:24px}
+.fl .rt{text-align:center;flex:1;font-size:15px}
+.fl .rt::before{content:"";display:block;border-top:3px dashed var(--ink);margin:0 4px 4px}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:0 12px;font-size:14px;background:var(--aqua)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;justify-content:safe center}
+.tab{flex:none;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:20px;background:var(--paper);padding:2px 14px;cursor:pointer;line-height:1.4;text-align:center}
+.tab small{display:block;font-size:12px}
+.tab.on{box-shadow:3px 4px 0 var(--ink)}
+.tab.bump{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.dh{margin:0 0 14px;font-size:18px}
+ol.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative}
+ol.tl::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;border-left:3px dashed var(--ink)}
+ol.tl li{position:relative;margin-bottom:14px;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*80ms)}
+ol.tl li::before{content:"";position:absolute;left:-29px;top:14px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--dot)}
+ol.tl .card{margin:0;padding:10px 14px;border-radius:22px}
+.nm{font-size:18px}
+.nt{font-size:14px;margin-top:2px}
+.tg{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;margin:4px 6px 0 0;line-height:1.5}
+.t-car{background:var(--coral)}.t-rail{background:var(--aqua)}.t-walk{background:var(--green)}.t-bus{background:var(--yellow)}.t-air{background:var(--paper)}
+.must{background:var(--coral);border:3px solid var(--ink);border-radius:12px;font-size:13px;padding:0 8px;margin-left:6px;display:inline-block;transform:rotate(-4deg);vertical-align:2px}
+.ck{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+.ck input{position:absolute;opacity:0}
+.ck span.bx{flex:none;width:26px;height:26px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);display:grid;place-items:center}
+.ck input:checked+span.bx{background:var(--green)}
+.ck input:checked+span.bx::after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:checked~span.lb{text-decoration:line-through;opacity:.55}
+.grp{font-size:17px;margin:10px 0 2px}
+.grp:first-child{margin-top:0}
+.pg{height:14px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.pg i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s}
+.stay{background:var(--green)}
+.map iframe{display:block;width:100%;height:360px;border:3px solid var(--ink);border-radius:18px;background:var(--aqua)}
+.mbtn{display:inline-block;margin-top:8px;color:var(--ink);text-decoration:none;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:2px 18px;box-shadow:3px 4px 0 var(--ink)}
+footer{text-align:center;font-size:14px;padding:8px 16px 32px}
+@keyframes pop{0%{transform:scale(.85) translateY(14px);opacity:0}60%{transform:scale(1.04) translateY(-3px);opacity:1}100%{transform:none;opacity:1}}
+.plane{animation:fly 28s linear infinite}
+.cl{animation:drift 7s ease-in-out infinite alternate}
+.cl2{animation-duration:9s;animation-direction:alternate-reverse}
+.fish{animation:bob 3.2s ease-in-out infinite}
+.sun{animation:pulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.wv{animation:drift 5s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translateX(-90px)}to{transform:translateX(450px)}}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="主選單"><a href="#top">首頁</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#lists">清單</a><a href="#stay">住宿</a></nav>
+<main id="top">
+<div class="card hero">
+<svg viewBox="0 0 360 230" role="img" aria-label="沖繩插畫：首里城、古宇利橋、海中的魚與飛機">
+<g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect width="360" height="230" fill="#FFFCF6" stroke="none"/>
+<g class="sun"><circle cx="285" cy="58" r="26" fill="#F6D27A"/></g>
+<g class="cl"><ellipse cx="70" cy="52" rx="34" ry="13" fill="#A8D3E6"/><ellipse cx="88" cy="40" rx="18" ry="10" fill="#A8D3E6"/></g>
+<g class="cl cl2"><ellipse cx="200" cy="98" rx="28" ry="10" fill="#A8D3E6"/><ellipse cx="214" cy="89" rx="14" ry="8" fill="#A8D3E6"/></g>
+<g class="plane"><ellipse cx="0" cy="24" rx="28" ry="9" fill="#FFFCF6"/><path d="M-6 24L-16 8H0L10 24Z" fill="#F2A497"/><path d="M-24 22L-32 12H-24L-18 22Z" fill="#F6D27A"/><circle cx="14" cy="22" r="2" fill="#3E3A39" stroke="none"/></g>
+<path d="M-4 150Q58 90 130 150Z" fill="#B9DAA5"/>
+<rect x="38" y="116" width="48" height="26" fill="#F2A497"/>
+<path d="M30 116L62 92L94 116Z" fill="#F6D27A"/>
+<rect x="55" y="126" width="14" height="16" rx="7" fill="#FFFCF6"/>
+<rect y="150" width="360" height="84" fill="#A8D3E6"/>
+<g class="wv" fill="none"><path d="M10 168q12-10 24 0t24 0t24 0t24 0"/><path d="M250 214q12-10 24 0t24 0t24 0"/></g>
+<ellipse cx="326" cy="152" rx="42" ry="14" fill="#B9DAA5"/>
+<path d="M140 152Q225 104 296 150" fill="none"/>
+<path d="M170 128V152M200 118V152M232 118V152M262 128V152" fill="none"/>
+<g class="fish"><ellipse cx="186" cy="196" rx="24" ry="13" fill="#F6D27A"/><path d="M164 196L148 185V207Z" fill="#F2A497"/><circle cx="198" cy="192" r="2.5" fill="#3E3A39" stroke="none"/></g>
+</g>
+</svg>
+<div class="tx"><h1>沖繩四日小旅行</h1><p class="sub">2027.6.12（六）– 6.15（二）</p><p class="cd" id="cd" aria-live="polite"></p></div>
+</div>
+
+<section id="flight"><h2>航班</h2>
+<div class="card"><span class="pill">去程　6/12（六）</span>
+<div class="fl"><div class="no">CI132</div><div class="rt">高雄小港 → 那霸</div></div>
+<p class="nt">表定 15:50 起飛 → 18:30 抵達</p></div>
+<div class="card"><span class="pill" style="background:var(--yellow)">回程　6/15（二）</span>
+<div class="fl"><div class="no">CI133</div><div class="rt">那霸 → 高雄小港</div></div>
+<p class="nt">表定 19:30 起飛 → 20:25 抵達</p></div></section>
+
+<section id="plan"><h2>每日行程</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="card" id="day" aria-live="polite"></div>
+<div class="card map"><h3 class="dh">行程地圖</h3><iframe src="https://www.google.com/maps/d/embed?mid=1xx8B-yXVwTkTNkMxPvet3R6W6kLXWq0&ehbc=2E312F&noprof=1" title="沖繩行程 Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="nt">地圖沒有顯示時，請用下方按鈕開啟。</p><a class="mbtn" href="https://www.google.com/maps/d/viewer?mid=1xx8B-yXVwTkTNkMxPvet3R6W6kLXWq0" target="_blank" rel="noopener">在 Google 地圖開啟</a></div></section>
+
+<section id="lists"><h2>待辦與清單</h2>
+<div class="pg" aria-hidden="true"><i id="bar"></i></div>
+<div class="card" id="todo"></div>
+<div class="card" id="pre"></div>
+<div class="card" id="pack"></div></section>
+
+<section id="stay"><h2>住宿</h2>
+<div class="card stay"><h3 style="font-size:20px">海洋酒店</h3><p>國際通上</p><p class="nt">入住 6/12　退房 6/15（共 3 晚）</p></div></section>
+</main>
+<footer>旅途愉快！いってらっしゃい</footer>
+
+<script>
+const T={car:["包車","t-car"],rail:["單軌","t-rail"],walk:["步行","t-walk"],bus:["巴士／計程車","t-bus"],air:["航班","t-air"]};
+const DAYS=[
+{d:"6/12",w:"六",c:"--coral",t:"抵達那霸",s:[["那霸機場","air","CI132 表定 18:30 抵達，入境、領行李"],["沖繩國際通住宿","rail","搭單軌電車到牧志站下車，步行到海洋酒店"]]},
+{d:"6/13",w:"日",c:"--yellow",t:"北部海洋之旅",s:[["古宇利橋","car","包車跨越海上長橋",1],["美麗海水族館","car","沖繩必訪水族館",1],["永旺夢樂城沖繩來客夢","car","回程逛街補給"],["回住宿","car",""]]},
+{d:"6/14",w:"一",c:"--aqua",t:"那霸與首里散步",s:[["西來院","car",""],["首里城","car","",1],["波上宮","car","海邊神社"],["泊港漁港午餐","car","在地海鮮"],["Parco City","car","逛街"],["晚餐、自由活動","walk","國際通自由逛"],["回住宿","walk",""]]},
+{d:"6/15",w:"二",c:"--green",t:"海邊玩到最後",s:[["DMM Kariyushi 水族館＋旁邊商場、凹類","car","水族館與周邊購物"],["瀨長島","car","海景與甜點",1],["送機：那霸機場","car","CI133 表定 19:30 起飛"]]}
+];
+const TODO=["確認包車行程與集合時間","預訂美麗海水族館門票","線上報到、確認航班時間","填寫 Visit Japan Web","準備日幣與信用卡","購買 eSIM 或網卡"];
+const PRE=["護照效期 6 個月以上","包車司機聯絡方式存手機","旅遊保險","訂房與包車確認信存手機","下載離線地圖","確認行李重量額度"];
+const PACK=[["證件錢物",["護照","日幣現金","信用卡","包車確認資料"]],["衣物",["夏季薄衣","外套（冷氣用）","好走的鞋","泳衣"]],["海邊防曬",["防曬乳","帽子","太陽眼鏡","雨具（梅雨季）"]],["電子",["手機與充電線","行動電源（隨身帶）","轉接頭","相機"]],["盥洗",["牙刷牙膏","常備藥品","保養品"]]];
+const $=s=>document.querySelector(s);
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+// countdown
+(function(){const go=new Date(2027,5,12),end=new Date(2027,5,16),n=new Date();let h;
+if(n<go){h='距離出發還有<b>'+Math.ceil((go-n)/864e5)+'</b>天'}else if(n<end){h='旅行進行中！'}else{h='旅程結束，歡迎回家'}
+$('#cd').innerHTML=h})();
+// days
+let cur=0;
+function showDay(i,bump){cur=i;const D=DAYS[i];
+document.querySelectorAll('.tab').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);b.style.background=j===i?'var('+DAYS[j].c+')':'';b.classList.remove('bump');if(bump&&j===i){void b.offsetWidth;b.classList.add('bump')}});
+$('#day').innerHTML='<h3 class="dh">Day '+(i+1)+'・'+D.t+'</h3><ol class="tl">'+D.s.map((s,k)=>{const t=T[s[1]];
+return '<li style="--i:'+k+';--dot:var('+D.c+')"><div class="card"><div class="nm">'+esc(s[0])+(s[3]?'<span class="must">必去</span>':'')+'</div><span class="tg '+t[1]+'">'+t[0]+'</span>'+(s[2]?'<p class="nt">'+esc(s[2])+'</p>':'')+'</div></li>'}).join('')+'</ol>'}
+$('#tabs').innerHTML=DAYS.map((d,i)=>'<button class="tab" role="tab" data-i="'+i+'">Day '+(i+1)+'<small>'+d.d+'（'+d.w+'）</small></button>').join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showDay(+b.dataset.i,1)});
+showDay(0);
+// checklists
+const KEY='okinawa2027:';
+function bar(){const a=document.querySelectorAll('.ck input');const d=[...a].filter(x=>x.checked).length;$('#bar').style.width=(a.length?d/a.length*100:0)+'%'}
+function list(el,title,groups,pre){$(el).innerHTML='<h3 class="grp">'+title+'</h3>'+groups.map(g=>(g[0]?'<h4 class="grp" style="font-size:15px;margin:8px 0 0">'+g[0]+'</h4>':'')+g[1].map(t=>{const id=KEY+pre+t;return '<label class="ck"><input type="checkbox" data-k="'+esc(id)+'"'+(ls.get(id)==='1'?' checked':'')+'><span class="bx"></span><span class="lb">'+esc(t)+'</span></label>'}).join('')).join('')}
+list('#todo','待辦清單',[["",TODO]],'t:');list('#pre','出發前清單',[["",PRE]],'p:');list('#pack','行李清單',PACK,'k:');
+document.addEventListener('change',e=>{const i=e.target;if(i.matches('.ck input')){ls.set(i.dataset.k,i.checked?'1':'0');bar()}});
+bar();
+</script>
+</body>
+</html>
