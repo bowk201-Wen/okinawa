@@ -63,6 +63,40 @@ ol.tl .card{margin:0;padding:10px 14px;border-radius:22px}
 .stay{background:var(--green)}
 .map iframe{display:block;width:100%;height:360px;border:3px solid var(--ink);border-radius:18px;background:var(--aqua)}
 .mbtn{display:inline-block;margin-top:8px;color:var(--ink);text-decoration:none;background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:2px 18px;box-shadow:3px 4px 0 var(--ink)}
+.rm{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:3px dashed var(--ink)}
+.rm:first-of-type{border-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .card{padding:12px;margin:0}
+.two .fl{flex-direction:column;align-items:flex-start;gap:0}
+.two .fl .rt{text-align:left;flex:none;width:100%}
+.two .pill{font-size:13px;padding:0 8px}
+.two .nt{font-size:13px}
+#pack .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.gr{min-width:0}
+#pack .ck{align-items:flex-start;gap:8px;padding:4px 0}
+#pack .ck span.bx{width:22px;height:22px;border-radius:7px;margin-top:3px}
+#pack .lb{font-size:15px;line-height:1.4}
+.cnt{float:right;font-size:14px}
+.shisa{animation:nod 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes nod{50%{transform:rotate(-5deg)}}
+.dtrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.date{font-size:26px;line-height:1.25}
+.date small{display:block;font-size:14px}
+.tz{background:var(--aqua);border:3px solid var(--ink);border-radius:18px;padding:2px 12px;font-size:14px;line-height:1.5;text-align:left}
+.dtrow .cd,.dtrow .tz{font-size:16px;line-height:1.7;padding:2px 20px;border-radius:999px;margin:0;white-space:nowrap;text-align:center}
+.dtrow .cd b,.dtrow .tz b{font-size:20px;margin:0 3px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row span{flex:none}
+.in{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:2px 10px}
+.in:focus-visible{outline:3px dashed var(--ink);outline-offset:2px}
+.btn{flex:none;font:inherit;color:var(--ink);background:var(--yellow);border:3px solid var(--ink);border-radius:999px;padding:2px 16px;cursor:pointer;box-shadow:3px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.ent{display:flex;gap:8px;align-items:center;border-top:3px dashed var(--ink);padding:6px 0}
+.ent span:first-child{flex:1;word-break:break-all}
+.del{flex:none;font:inherit;font-size:14px;color:var(--ink);background:var(--coral);border:3px solid var(--ink);border-radius:50%;width:30px;height:30px;line-height:1;cursor:pointer;padding:0}
+.sum{background:var(--aqua);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;margin-top:10px}
+nav a:nth-child(6){background:var(--yellow)}
+.rm .tg{flex:none;margin:0;min-width:84px;text-align:center}
 footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 @keyframes pop{0%{transform:scale(.85) translateY(14px);opacity:0}60%{transform:scale(1.04) translateY(-3px);opacity:1}100%{transform:none;opacity:1}}
 .plane{animation:fly 28s linear infinite}
@@ -79,7 +113,7 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 </style>
 </head>
 <body>
-<nav aria-label="主選單"><a href="#top">首頁</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#lists">清單</a><a href="#stay">住宿</a></nav>
+<nav aria-label="主選單"><a href="#top">首頁</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#fx">換匯</a><a href="#stay">住宿</a><a href="#lists">清單</a></nav>
 <main id="top">
 <div class="card hero">
 <svg viewBox="0 0 360 230" role="img" aria-label="沖繩插畫：首里城、古宇利橋、海中的魚與飛機">
@@ -101,44 +135,60 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 <g class="fish"><ellipse cx="186" cy="196" rx="24" ry="13" fill="#F6D27A"/><path d="M164 196L148 185V207Z" fill="#F2A497"/><circle cx="198" cy="192" r="2.5" fill="#3E3A39" stroke="none"/></g>
 </g>
 </svg>
-<div class="tx"><h1>沖繩四日小旅行</h1><p class="sub">2027.6.12（六）– 6.15（二）</p><p class="cd" id="cd" aria-live="polite"></p></div>
+<div class="tx"><h1>沖繩四日小旅行</h1><p class="date">2027.6.12 – 6.15<small>週六 至 週二</small></p><div class="dtrow"><p class="cd" id="cd" aria-live="polite"></p><div class="tz" id="tz">台灣 — ｜ 日本 —</div></div></div>
 </div>
 
 <section id="flight"><h2>航班</h2>
-<div class="card"><span class="pill">去程　6/12（六）</span>
+<div class="two">
+<div class="card"><span class="pill">去程 6/12（六）</span>
 <div class="fl"><div class="no">CI132</div><div class="rt">高雄小港 → 那霸</div></div>
-<p class="nt">表定 15:50 起飛 → 18:30 抵達</p></div>
+<p class="nt">表訂 15:50 → 18:30</p></div>
 <div class="card"><span class="pill" style="background:var(--yellow)">回程　6/15（二）</span>
 <div class="fl"><div class="no">CI133</div><div class="rt">那霸 → 高雄小港</div></div>
-<p class="nt">表定 19:30 起飛 → 20:25 抵達</p></div></section>
+<p class="nt">表訂 19:30 → 20:25</p></div>
+</div></section>
 
 <section id="plan"><h2>每日行程</h2>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="card" id="day" aria-live="polite"></div>
 <div class="card map"><h3 class="dh">行程地圖</h3><iframe src="https://www.google.com/maps/d/embed?mid=1xx8B-yXVwTkTNkMxPvet3R6W6kLXWq0&ehbc=2E312F&noprof=1" title="沖繩行程 Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="nt">地圖沒有顯示時，請用下方按鈕開啟。</p><a class="mbtn" href="https://www.google.com/maps/d/viewer?mid=1xx8B-yXVwTkTNkMxPvet3R6W6kLXWq0" target="_blank" rel="noopener">在 Google 地圖開啟</a></div></section>
 
-<section id="lists"><h2>待辦與清單</h2>
-<div class="pg" aria-hidden="true"><i id="bar"></i></div>
-<div class="card" id="todo"></div>
+<section id="fx"><h2>換匯計算機</h2>
+<div class="card"><h3 class="grp">日幣 ⇄ 台幣</h3>
+<div class="row"><span>1 日圓 ＝</span><input id="rate" class="in" inputmode="decimal" aria-label="匯率"><span>台幣</span></div>
+<div class="row"><span>¥</span><input id="jpy" class="in" inputmode="decimal" placeholder="日圓" aria-label="日圓"></div>
+<div class="row"><span>NT$</span><input id="twd" class="in" inputmode="decimal" placeholder="台幣" aria-label="台幣"></div>
+<p class="nt">預設匯率只是參考，請改成你實際換匯的匯率。</p></div></section>
+
+<section id="stay"><h2>住宿</h2>
+<div class="card stay"><h3 style="font-size:20px">海洋酒店</h3><p>國際通上</p><p class="nt">入住 6/12　退房 6/15（共 3 晚）</p></div>
+<div class="card"><h3 class="grp">房間分配（共 19 人）</h3>
+<div class="rm"><span class="tg t-car">雙人A</span><span>嘎雯、阿儒</span></div>
+<div class="rm"><span class="tg t-rail">雙人小B</span><span>宜文、羽澤</span></div>
+<div class="rm"><span class="tg t-rail">雙人小B</span><span>阿琪、(鞍哥)</span></div>
+<div class="rm"><span class="tg t-bus">雙人C</span><span>ㄘㄘ、聖哲</span></div>
+<div class="rm"><span class="tg t-walk">榻榻米</span><span>阿瑋、小樂、暖、溫、阿當、玉錦</span></div>
+<div class="rm"><span class="tg t-car">家庭4人</span><span>阿惠、軒軒、阿梁、雅育、阿明</span></div></div></section>
+
+<section id="lists"><h2>清單</h2>
 <div class="card" id="pre"></div>
 <div class="card" id="pack"></div></section>
 
-<section id="stay"><h2>住宿</h2>
-<div class="card stay"><h3 style="font-size:20px">海洋酒店</h3><p>國際通上</p><p class="nt">入住 6/12　退房 6/15（共 3 晚）</p></div></section>
+
 </main>
 <footer>旅途愉快！いってらっしゃい</footer>
 
 <script>
 const T={car:["包車","t-car"],rail:["單軌","t-rail"],walk:["步行","t-walk"],bus:["巴士／計程車","t-bus"],air:["航班","t-air"]};
 const DAYS=[
-{d:"6/12",w:"六",c:"--coral",t:"抵達那霸",s:[["那霸機場","air","CI132 表定 18:30 抵達，入境、領行李"],["沖繩國際通住宿","rail","搭單軌電車到牧志站下車，步行到海洋酒店"]]},
+{d:"6/12",w:"六",c:"--coral",t:"出發・抵達那霸",s:[["高雄出發・送機包車","car","12:00 港南出發。阿明搭捷運自行前往，鞍哥待確認",0,[["A車","阿當、玉錦、小樂、阿瑋、暖、溫"],["B車","阿琪、雅育、宜文、羽澤、ㄘㄘ、聖哲"],["C車（+港尾）","嘎雯、阿儒、阿惠、阿梁、軒軒"]]],["那霸機場","air","CI132 表定 18:30 抵達，入境、領行李"],["沖繩國際通住宿","rail","搭單軌電車到牧志站下車，步行到海洋酒店"]]},
 {d:"6/13",w:"日",c:"--yellow",t:"北部海洋之旅",s:[["古宇利橋","car","包車跨越海上長橋",1],["美麗海水族館","car","沖繩必訪水族館",1],["永旺夢樂城沖繩來客夢","car","回程逛街補給"],["回住宿","car",""]]},
 {d:"6/14",w:"一",c:"--aqua",t:"那霸與首里散步",s:[["西來院","car",""],["首里城","car","",1],["波上宮","car","海邊神社"],["泊港漁港午餐","car","在地海鮮"],["Parco City","car","逛街"],["晚餐、自由活動","walk","國際通自由逛"],["回住宿","walk",""]]},
 {d:"6/15",w:"二",c:"--green",t:"海邊玩到最後",s:[["DMM Kariyushi 水族館＋旁邊商場、凹類","car","水族館與周邊購物"],["瀨長島","car","海景與甜點",1],["送機：那霸機場","car","CI133 表定 19:30 起飛"]]}
 ];
 const TODO=["確認包車行程與集合時間","預訂美麗海水族館門票","線上報到、確認航班時間","填寫 Visit Japan Web","準備日幣與信用卡","購買 eSIM 或網卡"];
-const PRE=["護照效期 6 個月以上","包車司機聯絡方式存手機","旅遊保險","訂房與包車確認信存手機","下載離線地圖","確認行李重量額度"];
-const PACK=[["證件錢物",["護照","日幣現金","信用卡","包車確認資料"]],["衣物",["夏季薄衣","外套（冷氣用）","好走的鞋","泳衣"]],["海邊防曬",["防曬乳","帽子","太陽眼鏡","雨具（梅雨季）"]],["電子",["手機與充電線","行動電源（隨身帶）","轉接頭","相機"]],["盥洗",["牙刷牙膏","常備藥品","保養品"]]];
+const PRE=["護照（效期 6 個月以上，影本分開放）","Visit Japan Web QR Code 截圖","機票與住宿憑證（存手機）","日幣現金與信用卡","旅遊保險","網卡"];
+const PACK=[["證件錢物（再次確認）",["護照","日幣現金","信用卡","Visit Japan Web QR Code 截圖"]],["衣物",["貼身衣物（5 套）","夏季衣物（5 套）","襪子","拖鞋","外套（冷氣用）","好走的鞋","泳衣"]],["海邊防曬＋盥洗",["防曬乳","帽子","太陽眼鏡","雨具（梅雨季）","牙刷牙膏","常備藥品","保養品","隱形眼鏡（5 日）"]],["電子",["手機與充電線","行動電源（隨身帶）","轉接頭","相機"]]];
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
@@ -146,22 +196,32 @@ function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 (function(){const go=new Date(2027,5,12),end=new Date(2027,5,16),n=new Date();let h;
 if(n<go){h='距離出發還有<b>'+Math.ceil((go-n)/864e5)+'</b>天'}else if(n<end){h='旅行進行中！'}else{h='旅程結束，歡迎回家'}
 $('#cd').innerHTML=h})();
+function clk(){try{const f=z=>new Date().toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'});$('#tz').innerHTML='台灣 <b>'+f('Asia/Taipei')+'</b> ｜ 日本 <b>'+f('Asia/Tokyo')+'</b>'}catch(e){}}
+clk();setInterval(clk,30000);
 // days
 let cur=0;
 function showDay(i,bump){cur=i;const D=DAYS[i];
 document.querySelectorAll('.tab').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);b.style.background=j===i?'var('+DAYS[j].c+')':'';b.classList.remove('bump');if(bump&&j===i){void b.offsetWidth;b.classList.add('bump')}});
 $('#day').innerHTML='<h3 class="dh">Day '+(i+1)+'・'+D.t+'</h3><ol class="tl">'+D.s.map((s,k)=>{const t=T[s[1]];
-return '<li style="--i:'+k+';--dot:var('+D.c+')"><div class="card"><div class="nm">'+esc(s[0])+(s[3]?'<span class="must">必去</span>':'')+'</div><span class="tg '+t[1]+'">'+t[0]+'</span>'+(s[2]?'<p class="nt">'+esc(s[2])+'</p>':'')+'</div></li>'}).join('')+'</ol>'}
+return '<li style="--i:'+k+';--dot:var('+D.c+')"><div class="card"><div class="nm">'+esc(s[0])+(s[3]?'<span class="must">必去</span>':'')+'</div><span class="tg '+t[1]+'">'+t[0]+'</span>'+(s[2]?'<p class="nt">'+esc(s[2])+'</p>':'')+(s[4]?'<div class="cars">'+s[4].map((c,q)=>'<div class="rm"><span class="tg '+['t-car','t-rail','t-bus'][q%3]+'">'+esc(c[0])+'</span><span>'+esc(c[1])+'</span></div>').join('')+'</div>':'')+'</div></li>'}).join('')+'</ol>'}
 $('#tabs').innerHTML=DAYS.map((d,i)=>'<button class="tab" role="tab" data-i="'+i+'">Day '+(i+1)+'<small>'+d.d+'（'+d.w+'）</small></button>').join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showDay(+b.dataset.i,1)});
 showDay(0);
 // checklists
 const KEY='okinawa2027:';
-function bar(){const a=document.querySelectorAll('.ck input');const d=[...a].filter(x=>x.checked).length;$('#bar').style.width=(a.length?d/a.length*100:0)+'%'}
-function list(el,title,groups,pre){$(el).innerHTML='<h3 class="grp">'+title+'</h3>'+groups.map(g=>(g[0]?'<h4 class="grp" style="font-size:15px;margin:8px 0 0">'+g[0]+'</h4>':'')+g[1].map(t=>{const id=KEY+pre+t;return '<label class="ck"><input type="checkbox" data-k="'+esc(id)+'"'+(ls.get(id)==='1'?' checked':'')+'><span class="bx"></span><span class="lb">'+esc(t)+'</span></label>'}).join('')).join('')}
-list('#todo','待辦清單',[["",TODO]],'t:');list('#pre','出發前清單',[["",PRE]],'p:');list('#pack','行李清單',PACK,'k:');
+function bar(){['#pre','#pack'].forEach(s=>{const c=$(s),a=c.querySelectorAll('.ck input'),d=[...a].filter(x=>x.checked).length;c.querySelector('.pg i').style.width=(a.length?d/a.length*100:0)+'%';c.querySelector('.cnt').textContent=d+' / '+a.length})}
+function list(el,title,groups,pre){$(el).innerHTML='<h3 class="grp">'+title+' <span class="cnt"></span></h3><div class="pg"><i></i></div><div class="cols">'+groups.map(g=>'<div class="gr">'+(g[0]?'<h4 class="grp" style="font-size:15px;margin:8px 0 0">'+g[0]+'</h4>':'')+g[1].map(t=>{const id=KEY+pre+t;return '<label class="ck"><input type="checkbox" data-k="'+esc(id)+'"'+(ls.get(id)==='1'?' checked':'')+'><span class="bx"></span><span class="lb">'+esc(t)+'</span></label>'}).join('')+'</div>').join('')+'</div>'}
+list('#pre','出發前清單',[["",PRE]],'p:');list('#pack','行李清單',PACK,'k:');
 document.addEventListener('change',e=>{const i=e.target;if(i.matches('.ck input')){ls.set(i.dataset.k,i.checked?'1':'0');bar()}});
 bar();
+// tools
+const fmt=(n,d)=>n.toLocaleString('zh-TW',{maximumFractionDigits:d});
+let rate=parseFloat(ls.get(KEY+'rate'))||0.21;
+$('#rate').value=rate;
+function fromJ(){const v=parseFloat($('#jpy').value);$('#twd').value=isNaN(v)?'':Math.round(v*rate*10)/10}
+function fromT(){const v=parseFloat($('#twd').value);$('#jpy').value=isNaN(v)?'':Math.round(v/rate)}
+$('#jpy').addEventListener('input',fromJ);$('#twd').addEventListener('input',fromT);
+$('#rate').addEventListener('input',()=>{const r=parseFloat($('#rate').value);if(r>0){rate=r;ls.set(KEY+'rate',r);fromJ()}});
 </script>
 </body>
 </html>
