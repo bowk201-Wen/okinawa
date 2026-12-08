@@ -158,8 +158,9 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 <section id="fx"><h2>換匯計算機</h2>
 <div class="card"><h3 class="grp">日幣 ⇄ 台幣</h3>
 <div class="row"><span>1 日圓 ＝</span><input id="rate" class="in" inputmode="decimal" aria-label="匯率"><span>台幣</span></div>
-<div class="row"><span>¥</span><input id="jpy" class="in" inputmode="decimal" placeholder="日圓" aria-label="日圓"></div>
-<div class="row"><span>NT$</span><input id="twd" class="in" inputmode="decimal" placeholder="台幣" aria-label="台幣"></div>
+<div class="row"><span>¥</span><input id="jpy" class="in" inputmode="decimal" placeholder="0" aria-label="日圓"></div>
+<div class="row"><span>NT$</span><input id="twd" class="in" inputmode="decimal" placeholder="0" aria-label="台幣"></div>
+<div class="row"><button class="btn" id="clr" type="button">清除</button></div>
 <p class="nt">預設匯率只是參考，請改成你實際換匯的匯率。</p></div></section>
 
 <section id="stay"><h2>住宿</h2>
@@ -225,6 +226,7 @@ $('#rate').value=rate;
 function fromJ(){const v=parseFloat($('#jpy').value);$('#twd').value=isNaN(v)?'':Math.round(v*rate*10)/10}
 function fromT(){const v=parseFloat($('#twd').value);$('#jpy').value=isNaN(v)?'':Math.round(v/rate)}
 $('#jpy').addEventListener('input',fromJ);$('#twd').addEventListener('input',fromT);
+$('#clr').addEventListener('click',()=>{$('#jpy').value='';$('#twd').value=''});
 $('#rate').addEventListener('input',()=>{const r=parseFloat($('#rate').value);if(r>0){rate=r;ls.set(KEY+'rate',r);fromJ()}});
 </script>
 </body>
