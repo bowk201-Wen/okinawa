@@ -142,10 +142,10 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 <div class="two">
 <div class="card"><span class="pill">去程 6/12（六）</span>
 <div class="fl"><div class="no">CI132</div><div class="rt">高雄小港 → 那霸</div></div>
-<p class="nt">表訂 15:50 → 18:30</p></div>
+<p class="nt">表定 15:50 → 18:30</p></div>
 <div class="card"><span class="pill" style="background:var(--yellow)">回程　6/15（二）</span>
 <div class="fl"><div class="no">CI133</div><div class="rt">那霸 → 高雄小港</div></div>
-<p class="nt">表訂 19:30 → 20:25</p></div>
+<p class="nt">表定 19:30 → 20:25</p></div>
 </div></section>
 
 <section id="plan"><h2>每日行程</h2>
@@ -182,13 +182,13 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 const T={car:["包車","t-car"],rail:["單軌","t-rail"],walk:["步行","t-walk"],bus:["巴士／計程車","t-bus"],air:["航班","t-air"]};
 const DAYS=[
 {d:"6/12",w:"六",c:"--coral",t:"出發・抵達那霸",s:[["高雄出發・送機包車","car","12:00 港南出發。阿明搭捷運自行前往，鞍哥待確認",0,[["A車","阿當、玉錦、小樂、阿瑋、暖、溫"],["B車","阿琪、雅育、宜文、羽澤、ㄘㄘ、聖哲"],["C車（+港尾）","嘎雯、阿儒、阿惠、阿梁、軒軒"]]],["那霸機場","air","CI132 表定 18:30 抵達，入境、領行李"],["沖繩國際通住宿","rail","搭單軌電車到牧志站下車，步行到海洋酒店"]]},
-{d:"6/13",w:"日",c:"--yellow",t:"北部海洋之旅",s:[["古宇利橋","car","包車跨越海上長橋",1],["美麗海水族館","car","沖繩必訪水族館",1],["永旺夢樂城沖繩來客夢","car","回程逛街補給"],["回住宿","car",""]]},
-{d:"6/14",w:"一",c:"--aqua",t:"那霸與首里散步",s:[["西來院","car",""],["首里城","car","",1],["波上宮","car","海邊神社"],["泊港漁港午餐","car","在地海鮮"],["Parco City","car","逛街"],["晚餐、自由活動","walk","國際通自由逛"],["回住宿","walk",""]]},
+{d:"6/13",w:"日",c:"--yellow",t:"北部海洋之旅",s:[["飯店出發","car","08:00 從國際通飯店出發，店家估車程約 1.5 小時"],["古宇利海灘・古宇利橋","car","09:30 抵達（今帰仁村古宇利 355）。10:00 浮潛，約 6 人下水；小朋友與長輩在岸邊逛，並幫忙買蝦蝦飯當午餐。11:30 出發",1],["美麗海水族館","car","約 12:00 抵達，午餐吃蝦蝦飯；先買 13:30 海豚餵食體驗的票",1,0,["官方樓層地圖","https://churaumi.okinawa/sp/tc/area/floormap/"]],["海豚秀","walk","13:00，戶外 Okichan 劇場",1],["海豚餵食體驗","walk","13:30，Okichan 劇場旁，需先買票"],["鯨鯊餵食解說","walk","15:00，館內黑潮之海大水槽",1],["永旺夢樂城沖繩來客夢","car","鯨鯊解說後出發，預估約 17:00 抵達；19:00 出發回飯店"],["回住宿","car",""]]},
+{d:"6/14",w:"一",c:"--aqua",t:"那霸半日包車",s:[["飯店出發","car","09:00 包車司機到國際通海洋酒店門口接送出發（包車 6 小時）"],["達摩寺（西來院）","car","09:20–09:50 祈福參拜、買達摩御守"],["首里城公園","car","10:00–10:40 免費區路線：守禮門 → 各城門 → 售票處後折返下山",1],["波上宮","car","11:00–11:40 懸崖神社參拜，波之上海灘拍照散步"],["泊港魚市場","car","11:50–13:05 提前抵達避開中午尖峰，吃生魚片、海鮮丼、現烤海產當午餐"],["SAN-A 浦添西海岸 PARCO CITY","car","13:20 抵達，海景商場，全團一起吹冷氣逛約 1 小時"],["回飯店組","car","14:30 搭原包車回國際通海洋酒店休息，約 15:00 抵達，包車結束"],["逛街組","bus","繼續自由逛街購物，晚上自行搭計程車，或搭公車 385（SAN-A PARCO City Line）到牧志公園前下車返回飯店"]]},
 {d:"6/15",w:"二",c:"--green",t:"海邊玩到最後",s:[["DMM Kariyushi 水族館＋旁邊商場、凹類","car","水族館與周邊購物"],["瀨長島","car","海景與甜點",1],["送機：那霸機場","car","CI133 表定 19:30 起飛"]]}
 ];
 const TODO=["確認包車行程與集合時間","預訂美麗海水族館門票","線上報到、確認航班時間","填寫 Visit Japan Web","準備日幣與信用卡","購買 eSIM 或網卡"];
 const PRE=["護照（效期 6 個月以上，影本分開放）","Visit Japan Web QR Code 截圖","機票與住宿憑證（存手機）","日幣現金與信用卡","旅遊保險","網卡"];
-const PACK=[["證件錢物（再次確認）",["護照","日幣現金","信用卡","Visit Japan Web QR Code 截圖"]],["衣物",["貼身衣物（5 套）","夏季衣物（5 套）","襪子","拖鞋","外套（冷氣用）","好走的鞋","泳衣"]],["海邊防曬＋盥洗",["防曬乳","帽子","太陽眼鏡","雨具（梅雨季）","牙刷牙膏","常備藥品","保養品","隱形眼鏡（5 日）"]],["電子",["手機與充電線","行動電源（隨身帶）","轉接頭","相機"]]];
+const PACK=[["證件錢物（再次確認）",["護照","日幣現金","信用卡","Visit Japan Web QR Code 截圖"]],["電子",["手機與充電線","行動電源（隨身帶）","（非必要）相機＋電池＋記憶卡"]],["日用與護理",["防曬乳","太陽眼鏡","雨具（梅雨季）","牙刷牙膏","常備藥品","保養品","隱形眼鏡（5 日）"]],["衣物",["貼身衣物（5 套）","夏季衣物（5 套）","襪子","拖鞋","外套（冷氣用）","好走的鞋","泳衣","帽子"]],["嬰幼兒專用",["尿布","奶粉","奶瓶","奶嘴","哄睡娃娃","小被被"]]];
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
@@ -203,15 +203,15 @@ let cur=0;
 function showDay(i,bump){cur=i;const D=DAYS[i];
 document.querySelectorAll('.tab').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);b.style.background=j===i?'var('+DAYS[j].c+')':'';b.classList.remove('bump');if(bump&&j===i){void b.offsetWidth;b.classList.add('bump')}});
 $('#day').innerHTML='<h3 class="dh">Day '+(i+1)+'・'+D.t+'</h3><ol class="tl">'+D.s.map((s,k)=>{const t=T[s[1]];
-return '<li style="--i:'+k+';--dot:var('+D.c+')"><div class="card"><div class="nm">'+esc(s[0])+(s[3]?'<span class="must">必去</span>':'')+'</div><span class="tg '+t[1]+'">'+t[0]+'</span>'+(s[2]?'<p class="nt">'+esc(s[2])+'</p>':'')+(s[4]?'<div class="cars">'+s[4].map((c,q)=>'<div class="rm"><span class="tg '+['t-car','t-rail','t-bus'][q%3]+'">'+esc(c[0])+'</span><span>'+esc(c[1])+'</span></div>').join('')+'</div>':'')+'</div></li>'}).join('')+'</ol>'}
+return '<li style="--i:'+k+';--dot:var('+D.c+')"><div class="card"><div class="nm">'+esc(s[0])+(s[3]?'<span class="must">必去</span>':'')+'</div><span class="tg '+t[1]+'">'+t[0]+'</span>'+(s[2]?'<p class="nt">'+esc(s[2])+'</p>':'')+(s[4]?'<div class="cars">'+s[4].map((c,q)=>'<div class="rm"><span class="tg '+['t-car','t-rail','t-bus'][q%3]+'">'+esc(c[0])+'</span><span>'+esc(c[1])+'</span></div>').join('')+'</div>':'')+(s[5]?'<a class="mbtn" href="'+s[5][1]+'" target="_blank" rel="noopener">'+esc(s[5][0])+'</a>':'')+'</div></li>'}).join('')+'</ol>'}
 $('#tabs').innerHTML=DAYS.map((d,i)=>'<button class="tab" role="tab" data-i="'+i+'">Day '+(i+1)+'<small>'+d.d+'（'+d.w+'）</small></button>').join('');
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showDay(+b.dataset.i,1)});
 showDay(0);
 // checklists
 const KEY='okinawa2027:';
 function bar(){['#pre','#pack'].forEach(s=>{const c=$(s),a=c.querySelectorAll('.ck input'),d=[...a].filter(x=>x.checked).length;c.querySelector('.pg i').style.width=(a.length?d/a.length*100:0)+'%';c.querySelector('.cnt').textContent=d+' / '+a.length})}
-function list(el,title,groups,pre){$(el).innerHTML='<h3 class="grp">'+title+' <span class="cnt"></span></h3><div class="pg"><i></i></div><div class="cols">'+groups.map(g=>'<div class="gr">'+(g[0]?'<h4 class="grp" style="font-size:15px;margin:8px 0 0">'+g[0]+'</h4>':'')+g[1].map(t=>{const id=KEY+pre+t;return '<label class="ck"><input type="checkbox" data-k="'+esc(id)+'"'+(ls.get(id)==='1'?' checked':'')+'><span class="bx"></span><span class="lb">'+esc(t)+'</span></label>'}).join('')+'</div>').join('')+'</div>'}
-list('#pre','出發前清單',[["",PRE]],'p:');list('#pack','行李清單',PACK,'k:');
+function list(el,title,groups,pre,sp){$(el).innerHTML='<h3 class="grp">'+title+' <span class="cnt"></span></h3><div class="pg"><i></i></div><div class="cols">'+(x=>sp?'<div>'+x.slice(0,sp).join('')+'</div><div>'+x.slice(sp).join('')+'</div>':x.join(''))(groups.map(g=>'<div class="gr">'+(g[0]?'<h4 class="grp" style="font-size:15px;margin:8px 0 0">'+g[0]+'</h4>':'')+g[1].map(t=>{const id=KEY+pre+t;return '<label class="ck"><input type="checkbox" data-k="'+esc(id)+'"'+(ls.get(id)==='1'?' checked':'')+'><span class="bx"></span><span class="lb">'+esc(t)+'</span></label>'}).join('')+'</div>'))+'</div>'}
+list('#pre','出發前清單',[["",PRE]],'p:');list('#pack','行李清單',PACK,'k:',3);
 document.addEventListener('change',e=>{const i=e.target;if(i.matches('.ck input')){ls.set(i.dataset.k,i.checked?'1':'0');bar()}});
 bar();
 // tools
