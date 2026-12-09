@@ -71,6 +71,8 @@ ol.tl .card{margin:0;padding:10px 14px;border-radius:22px}
 .two .fl .rt{text-align:left;flex:none;width:100%}
 .two .pill{font-size:13px;padding:0 8px}
 .two .nt{font-size:13px}
+.etab{flex:none;font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:16px;background:var(--paper);padding:0 14px;cursor:pointer;line-height:1.6}
+.etab.on{background:var(--yellow);box-shadow:3px 4px 0 var(--ink)}
 .imgs img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:14px;margin-top:4px;cursor:zoom-in;background:#fff}
 .imgs img.big{position:fixed;inset:0;margin:auto;width:auto;max-width:94vw;max-height:88vh;z-index:30;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(62,58,57,.65)}
 #pack .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -161,7 +163,17 @@ footer{text-align:center;font-size:14px;padding:8px 16px 32px}
 <div class="row"><span>¥</span><input id="jpy" class="in" inputmode="decimal" placeholder="0" aria-label="日圓"></div>
 <div class="row"><span>NT$</span><input id="twd" class="in" inputmode="decimal" placeholder="0" aria-label="台幣"></div>
 <div class="row"><button class="btn" id="clr" type="button">清除</button></div>
-<p class="nt">預設匯率只是參考「免稅不是免費xD」</p></div></section>
+<p class="nt">預設匯率只是參考「免稅不是免費xD」</p></div>
+<div class="card" id="exp"><h3 class="grp">每日花費</h3>
+<div class="tabs" id="etabs"></div>
+<div class="row"><input id="e-n" class="in" placeholder="品項，例如：午餐" aria-label="品項"></div>
+<div class="row"><select id="e-c" class="in" style="flex:none;width:auto" aria-label="幣別"><option value="J">日圓 ¥</option><option value="T">台幣 NT$</option></select><input id="e-a" class="in" inputmode="decimal" placeholder="金額" aria-label="金額"><button class="btn" id="e-add" type="button">記一筆</button></div>
+<div id="e-list"></div>
+<div class="sum" id="e-day"></div>
+<div class="sum" id="e-all" style="background:var(--yellow)"></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="e-copy" type="button">複製紀錄</button></div>
+<textarea id="e-ta" class="in" rows="6" hidden aria-label="紀錄文字" style="width:100%;margin-top:8px"></textarea>
+<p class="nt">紀錄只存在這個瀏覽器裡，換手機或清除資料會消失，建議每晚複製存起來。</p></div></section>
 
 <section id="stay"><h2>住宿</h2>
 <div class="card stay"><h3 style="font-size:20px">海洋酒店</h3><p>國際通上</p><p class="nt">入住 6/12　退房 6/15（共 3 晚）</p></div>
@@ -227,7 +239,28 @@ function fromJ(){const v=parseFloat($('#jpy').value);$('#twd').value=isNaN(v)?''
 function fromT(){const v=parseFloat($('#twd').value);$('#jpy').value=isNaN(v)?'':Math.round(v/rate)}
 $('#jpy').addEventListener('input',fromJ);$('#twd').addEventListener('input',fromT);
 $('#clr').addEventListener('click',()=>{$('#jpy').value='';$('#twd').value=''});
-$('#rate').addEventListener('input',()=>{const r=parseFloat($('#rate').value);if(r>0){rate=r;ls.set(KEY+'rate',r);fromJ()}});
+$('#rate').addEventListener('input',()=>{const r=parseFloat($('#rate').value);if(r>0){rate=r;ls.set(KEY+'rate',r);fromJ();eDraw()}});
+
+// expenses
+let ex=[[],[],[],[]],eday=0;
+try{const r=JSON.parse(ls.get(KEY+'exp')||'null');if(Array.isArray(r)&&r.length===4)ex=r}catch(e){}
+const eSave=()=>ls.set(KEY+'exp',JSON.stringify(ex));
+function tot(l){let j=0,t=0;l.forEach(e=>{if(e.c==='J')j+=e.a;else t+=e.a});return[j,t]}
+function eDraw(){
+document.querySelectorAll('.etab').forEach((b,i)=>b.classList.toggle('on',i===eday));
+$('#e-list').innerHTML=ex[eday].map((e,i)=>'<div class="ent"><span>'+esc(e.n)+'</span><span>'+(e.c==='J'?'\u00a5':'NT$')+fmt(e.a,2)+'</span><button class="del" type="button" data-i="'+i+'" aria-label="\u522a\u9664\u9019\u7b46">\u2715</button></div>').join('')||'<p class="nt">\u9019\u4e00\u5929\u9084\u6c92\u6709\u7d00\u9304</p>';
+const [dj,dt]=tot(ex[eday]),[aj,at]=tot([].concat(...ex));
+$('#e-day').innerHTML='Day '+(eday+1)+' \u5c0f\u8a08<br>\u65e5\u5713 \u00a5'+fmt(dj,0)+'\u3000\u53f0\u5e63 NT$'+fmt(dt,0);
+$('#e-all').innerHTML='\u56db\u5929\u7e3d\u8a08<br>\u65e5\u5713 \u00a5'+fmt(aj,0)+'\u3000\u53f0\u5e63 NT$'+fmt(at,0)+'<br><b>\u7d04\u5408 NT$'+fmt(aj*rate+at,0)+'</b>\uff08\u65e5\u5713\u4ee5\u4e0a\u65b9\u532f\u7387\u4f30\u7b97\uff09'}
+$('#etabs').innerHTML=DAYS.map((d,i)=>'<button class="etab" type="button" data-i="'+i+'">Day '+(i+1)+'</button>').join('');
+$('#etabs').addEventListener('click',e=>{const b=e.target.closest('.etab');if(b){eday=+b.dataset.i;eDraw()}});
+function eAdd(){const a=parseFloat($('#e-a').value);if(!(a>0)){$('#e-a').focus();return}ex[eday].push({n:$('#e-n').value.trim()||'\u672a\u547d\u540d',a,c:$('#e-c').value});eSave();$('#e-n').value='';$('#e-a').value='';eDraw()}
+$('#e-add').addEventListener('click',eAdd);
+$('#e-a').addEventListener('keydown',e=>{if(e.key==='Enter')eAdd()});
+$('#e-list').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;ex[eday].splice(+b.dataset.i,1);eSave();eDraw()});
+function eText(){return DAYS.map((d,i)=>{const [j,t]=tot(ex[i]);return 'Day '+(i+1)+'\uff08'+d.d+'\uff09\n'+(ex[i].map(e=>'\u30fb'+e.n+' '+(e.c==='J'?'\u00a5':'NT$')+fmt(e.a,2)).join('\n')||'\u30fb\uff08\u7121\uff09')+'\n\u5c0f\u8a08 \u00a5'+fmt(j,0)+'\uff0fNT$'+fmt(t,0)}).join('\n\n')+'\n\n'+$('#e-all').innerText.replace(/\n/g,' ')}
+$('#e-copy').addEventListener('click',()=>{const t=eText(),ta=$('#e-ta'),b=$('#e-copy');const fb=()=>{ta.hidden=false;ta.value=t;ta.focus();ta.select()};try{navigator.clipboard.writeText(t).then(()=>{b.textContent='\u5df2\u8907\u88fd \u2713';setTimeout(()=>{b.textContent='\u8907\u88fd\u7d00\u9304'},1800)},fb)}catch(e){fb()}});
+eDraw();
 </script>
 </body>
 </html>
